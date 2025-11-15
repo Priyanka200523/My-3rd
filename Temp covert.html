@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Temperature Converter</title>
+    <style>
+        /* Created by Priyanka Priyadarshini - Simple Temperature Converter */
+        body {
+            font-family: Verdana, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #c8f5ff, #f8f6ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: #1e1e2f;
+            color: #eaeaea;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            width: 320px;
+            text-align: center;
+        }
+        h2 {
+            color: #70f7aa;
+            margin-bottom: 10px;
+        }
+        input, select, button {
+            margin: 6px;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+        }
+        input, select {
+            background: #2a2a3d;
+            color: #fff;
+        }
+        button {
+            background: #70f7aa;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #57e89e;
+            transform: scale(1.03);
+        }
+        .result {
+            margin-top: 12px;
+            font-weight: 600;
+            color: #ffd369;
+        }
+    </style>
+</head>
+<body>
+    <!-- Temperature Converter made by Priyanka Priyadarshini -->
+    <div class="box">
+        <h2>Temperature Converter</h2>
+        <input id="temp" type="number" placeholder="Enter Value"><br>
+        <select id="from">
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+            <option value="K">Kelvin</option>
+        </select>
+        →
+        <select id="to">
+            <option value="F">Fahrenheit</option>
+            <option value="C">Celsius</option>
+            <option value="K">Kelvin</option>
+        </select><br>
+        <button onclick="convert()">Convert</button>
+        <div class="result" id="res"></div>
+    </div>
+
+    <script>
+        // Conversion logic written by Priyanka Priyadarshini
+        function convert() {
+            let v = parseFloat(document.getElementById('temp').value);
+            let f = document.getElementById('from').value;
+            let t = document.getElementById('to').value;
+            let res = document.getElementById('res');
+
+            if (isNaN(v)) {
+                res.innerHTML = 'Please enter a number!';
+                return;
+            }
+            if (f === t) {
+                res.innerHTML = `${v} ${unit(t)}`;
+                return;
+            }
+
+            // Convert input to Celsius first
+            let c = f === 'C' ? v : f === 'F' ? (v - 32) * 5 / 9 : v - 273.15;
+
+            // Convert from Celsius to target unit
+            let out = t === 'C' ? c : t === 'F' ? (c * 9 / 5) + 32 : c + 273.15;
+
+            res.innerHTML = `${v} ${unit(f)} = ${out.toFixed(2)} ${unit(t)}`;
+        }
+
+        function unit(u) {
+            return u === 'C' ? '°C' : u === 'F' ? '°F' : 'K';
+        }
+    </script>
+</body>
+</html>
